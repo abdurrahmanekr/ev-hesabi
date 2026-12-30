@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ev ne zaman biter?</title>
+<meta name="description" content="Ayda ne kadar ayırabildiğini yaz, evin ne zaman biteceğini gör.">
+<meta property="og:title" content="Ev ne zaman biter?">
+<meta property="og:description" content="Ayda ne kadar ayırabildiğini yaz, evin ne zaman biteceğini gör.">
+<style>
+@font-face{font-family:Figtree;src:url(Figtree.ttf);font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--sari:#ffc917;--koyu:#1d1a12;--tugla:#b8341b;--soluk:#5c5646}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--koyu);font:17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+.ust{background:var(--sari)}
+.ic{max-width:1080px;margin:auto;padding:clamp(20px,4vw,48px) max(5vw,16px)}
+.iki{display:grid;gap:24px 56px;align-items:center}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.05;font-weight:800;margin:0 0 12px;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:800;margin:0 0 16px}
+p{margin:0 0 10px;max-width:60ch}
+svg{width:100%;max-width:460px;display:block;margin:auto}
+svg text{font:700 13px Figtree,system-ui,sans-serif;fill:var(--koyu)}
+form{display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:700}
+label small{font-weight:400;color:var(--soluk);font-size:14px}
+.kutu{display:flex;align-items:center;border:2px solid var(--koyu);border-radius:10px;background:#fff}
+.kutu:focus-within{outline:3px solid var(--tugla);outline-offset:2px}
+.kutu b{padding-inline:14px;color:var(--soluk)}
+input{flex:1;width:100%;border:0;background:none;font:800 22px Figtree,system-ui,sans-serif;color:inherit;padding:11px 0 11px 14px;outline:0;font-variant-numeric:tabular-nums}
+.sonuc p{font-size:19px}
+.buyuk{font-weight:800}
+.hedef{border-top:2px solid var(--koyu);padding:12px 0;display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.sec{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--koyu);border-radius:10px;overflow:hidden}
+.sec label{display:block;font-weight:700;cursor:pointer}
+.sec span{display:grid;place-items:center;min-height:46px}
+.sec input{position:absolute;opacity:0;width:1px;height:1px;padding:0}
+.sec input:checked+span{background:var(--koyu);color:#fff}
+.sec input:focus-visible+span{outline:3px solid var(--tugla);outline-offset:-5px}
+button{font:800 17px Figtree,system-ui,sans-serif;min-height:48px;padding:0 22px;border:0;border-radius:10px;background:var(--koyu);color:#fff;cursor:pointer;margin-top:16px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--tugla);outline-offset:3px}
+footer{background:var(--koyu);color:#fff}
+footer p{font-size:15px}
+footer a{color:var(--sari);font-weight:700;display:inline-block;padding:10px 18px 10px 0}
+@media(min-width:800px){.iki{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<section class="ust"><div class="ic iki">
+  <div class="sonuc" aria-live="polite"><h1 id="baslik">Ev ne zaman biter?</h1><p id="ozet"></p><p id="toplam"></p><p><b>Arsa bu hesapta yok.</b></p></div>
+  <svg id="ev" viewBox="0 0 430 300" role="img" aria-label="Evin yıl yıl yükselişi"></svg>
+</div></section>
+<section class="ic iki" style="align-items:start">
+  <form id="form" onsubmit="return false">
+    <h2 style="margin:0">Kendi rakamlarını yaz</h2>
+    <label for="aylik">Ayda ne kadar ayırabiliyorsun?<span class="kutu"><input id="aylik" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
+    <label for="artis">Bunu her yıl yüzde kaç artırırsın?<small>Her ocakta artar. Maaş zammın kadar düşünebilirsin.</small><span class="kutu"><input id="artis" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
+    <fieldset><legend>Ev kaç katlı?</legend><div class="sec"><label for="kat1"><input type="radio" name="kat" id="kat1" value="1"><span>Tek katlı</span></label><label for="kat2"><input type="radio" name="kat" id="kat2" value="2"><span>İki katlı</span></label></div></fieldset>
+    <fieldset><legend>Kaç mutfak olacak?</legend><div class="sec"><label for="mut1"><input type="radio" name="mutfak" id="mut1" value="1"><span>1 mutfak</span></label><label for="mut2"><input type="radio" name="mutfak" id="mut2" value="2"><span>2 mutfak</span></label></div></fieldset>
+    <label for="maliyet">Ev bugün kaça yapılır?<small><b>Arsa dahil değil.</b> Seçimine göre kaba bir tahmin yazdık. Ustadan teklif aldıysan onu yaz.</small><span class="kutu"><input id="maliyet" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
+    <label for="zam">İnşaat maliyeti yılda yüzde kaç artar?<small>TÜİK'e göre konut inşaatı son bir yılda yaklaşık %30 pahalandı (Ekim 2026).</small><span class="kutu"><input id="zam" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
+    <label for="elde">Elinde hazır para var mı?<small>Yoksa 0 kalsın.</small><span class="kutu"><input id="elde" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
+  </form>
+  <div>
+    <h2>Daha erken bitsin dersen</h2>
+    <p>Bugünden ayda şu kadar ayırman lazım:</p>
+    <div id="hedefler"></div>
+    <button id="paylas" type="button">Linki paylaş</button>
+    <h2 style="margin-top:36px">Hesap nasıl yapılıyor?</h2>
+    <p>Para biriktikçe eve harcanıyor sayılır. Her ay ayırdığın para, evin o ayki maliyetine bölünür. Maliyet artışı birikim artışından yüksekse aynı para her yıl evin daha küçük bir parçasını yapar.</p>
+    <p>Evin kaba tahmini tek katlıda 5,4, iki katlıda 7,7 milyon lira; ikinci mutfak 450 bin lira ekler. Evin büyüklüğü, şehir ve malzeme bunu çok değiştirir.</p>
+    <p><b>Arsa bedeli hesapta yok.</b> Borç, faiz ve taksit de katılmaz. Bu bir tahmindir, yatırım tavsiyesi değildir.</p>
+  </div>
+</section>
+</main>
+<footer><div class="ic"><p>Yazdığın rakamlar yalnız kendi telefonunda kalır, kimseye gönderilmez.</p>
+<a href="https://www.instagram.com/avare.kodcu/">@avare.kodcu</a><a href="https://www.instagram.com/jollinturkiye/">@jollinturkiye</a></div></footer>
+<script src="hesap.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), VARSAYILAN = { aylik: 100000, artis: 20, maliyet: 7700000, zam: 30, elde: 0 };
+const UST = { aylik: 1e9, artis: 200, maliyet: 1e11, zam: 200, elde: 1e11 }, ONDALIK = ["artis", "zam"];
+const EV = { 1: 5400000, 2: 7700000 }, IKINCI_MUTFAK = 450000;
+const sec = ad => +document.querySelector(`[name=${ad}]:checked`).value;
+const tl = n => Math.round(n).toLocaleString("tr-TR");
+const yuvarla = n => { const b = n >= 1e6 ? 1e4 : n >= 1e5 ? 1e3 : 100; return tl(Math.round(n / b) * b); };
+const kisa = n => n >= 1e6 ? (n / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " milyon" : yuvarla(n);
+const sure = a => [Math.floor(a / 12) && Math.floor(a / 12) + " yıl", a % 12 && a % 12 + " ay"].filter(Boolean).join(" ");
+let kayit = {}; try { kayit = JSON.parse(localStorage.getItem("ev") || "{}") || {}; } catch {}
+const sayi = i => { const s = $(i).value.replace(/[^\d,.]/g, ""); const n = parseFloat(ONDALIK.includes(i) ? s.replace(",", ".") : s.replace(/\D/g, "")); return Math.min(UST[i], isFinite(n) ? n : 0); };
+const yaz = (i, n) => { $(i).value = ONDALIK.includes(i) ? String(n).replace(".", ",") : tl(n); };
+
+const pencere = (x, y) => `<path d="M${x} ${y}h44v42h-44ZM${x + 22} ${y}v42M${x} ${y + 21}h44"/>`;
+const kapi = y => `<path d="M136 ${y}H184V290H136Z" fill="#1d1a12"/><circle cx="174" cy="${y + 40}" r="2.5"/>`;
+function ciz(r) {
+  // Ev silueti: gövde 240×170, çatı 280×90. Katman yüksekliği alana göre: yılın payı neyse boyanan alan da o.
+  const G = 40800, C = 12600, T = G + C, y = p => { const a = Math.min(1, p) * T; return a <= G ? 290 - a / 240 : 120 - 90 * (1 - Math.sqrt(Math.max(0, 1 - (a - G) / C))); };
+  let p = 0, son = 999, k = "", e = "";
+  r.yillar.forEach((s, i) => {
+    const a = y(p), b = y(p += s.pay), orta = (a + b) / 2;
+    k += `<rect x="0" y="${b}" width="300" height="${a - b}" fill="${i % 2 ? "#d2502f" : "#b8341b"}"/>`;
+    if (son - orta >= 16) { son = orta; e += `<line x1="${orta < 120 ? 160 + 140 * (orta - 30) / 90 : 280}" x2="304" y1="${orta}" y2="${orta}" stroke="#1d1a12"/><text x="310" y="${orta + 4.5}">${s.yil} · %${s.pay < .01 ? "1'den az" : Math.round(s.pay * 100)}</text>`; }
+  });
+  $("ev").innerHTML = `<defs><clipPath id="k"><path d="M40 290V120H20L160 30L300 120H280V290Z"/></clipPath></defs>
+  <g clip-path="url(#k)"><rect width="300" height="300" fill="#fff"/>${k}<path d="M40 120H280V130H40Z" fill="#1d1a12" opacity=".25"/></g>
+  <path d="M40 290V120H20L160 30L300 120H280V290Z" fill="none" stroke="#1d1a12" stroke-width="4" stroke-linejoin="round"/>
+  ${sec("kat") === 2 ? '<path d="M40 208H280" stroke="#1d1a12" stroke-width="4"/>' : ""}
+  <g fill="#ffe89a" stroke="#1d1a12" stroke-width="3">${sec("kat") === 2 ? pencere(68, 144) + pencere(138, 144) + pencere(208, 144) + pencere(68, 228) + pencere(208, 228) + kapi(224) : pencere(66, 164) + pencere(210, 164) + kapi(206)}</g>
+  <path d="M0 290H430" stroke="#1d1a12" stroke-width="4"/>${e}`;
+}
+function guncelle() {
+  const v = {}; for (const i in VARSAYILAN) v[i] = sayi(i);
+  try { localStorage.setItem("ev", JSON.stringify({ ...v, kat: sec("kat"), mutfak: sec("mutfak") })); } catch {}
+  if (!v.maliyet || !(v.aylik || v.elde)) { $("baslik").textContent = "Ev ne zaman biter?"; $("ozet").textContent = "Ayda ayırdığın parayı ve evin maliyetini yaz."; $("toplam").textContent = ""; $("hedefler").textContent = ""; ciz({ yillar: [] }); return; }
+  const r = hesapla(v);
+  if (!r.bitti) {
+    $("baslik").textContent = "Bu tempoyla ev bitmiyor";
+    $("ozet").textContent = v.zam > v.artis ? "Maliyet, ayırdığın paradan hızlı artıyor." : "60 yılda bile yetişmiyor.";
+    $("toplam").textContent = `60 yılda evin ancak %${Math.floor(r.pay * 100)} kadarı yapılıyor. Ayırdığın parayı ya da yıllık artışını yükseltmen lazım.`;
+  } else if (!r.ay) { $("baslik").textContent = "Paran şimdiden yetiyor"; $("ozet").textContent = "Elindeki para evin bugünkü maliyetini karşılıyor."; $("toplam").textContent = ""; }
+  else {
+    $("baslik").textContent = `Evin ${r.ayAdi} ${r.yil}'${yilEki(r.yil)} bitiyor`;
+    $("ozet").innerHTML = `Bugünden <span class="buyuk">${sure(r.ay)}</span> sonra.`;
+    $("toplam").innerHTML = `Bugün ${kisa(v.maliyet)} liralık ev için o güne kadar toplam <span class="buyuk">${kisa(r.odenen)} lira</span> harcamış olursun.`;
+  }
+  ciz(r);
+  $("hedefler").innerHTML = r.bitti && !r.ay ? "" : [3, 5, 10].map(y => `<div class="hedef"><span>${y} yılda bitsin</span><b>${yuvarla(gereken(v, y * 12))} TL</b></div>`).join("");
+}
+// 2031'de, 2033'te, 2036'da, 2040'ta…
+function yilEki(y) { const b = y % 10, o = Math.floor(y / 10) % 10; return b ? ["", "de", "de", "te", "te", "te", "da", "de", "de", "da"][b] : ["de", "da", "de", "da", "ta", "de", "ta", "te", "de", "da"][o]; }
+$(kayit.kat === 1 ? "kat1" : "kat2").checked = true; $(kayit.mutfak === 2 ? "mut2" : "mut1").checked = true;
+document.querySelectorAll(".sec input").forEach(e => e.addEventListener("change", () => { yaz("maliyet", EV[sec("kat")] + (sec("mutfak") - 1) * IKINCI_MUTFAK); guncelle(); }));
+for (const i in VARSAYILAN) {
+  const k = kayit[i]; yaz(i, typeof k === "number" && isFinite(k) && k >= 0 ? k : VARSAYILAN[i]);
+  $(i).addEventListener("input", () => {
+    const e = $(i); if (!ONDALIK.includes(i)) { const sag = e.value.slice(e.selectionEnd).replace(/\D/g, "").length, n = e.value.replace(/\D/g, ""); e.value = n ? tl(Math.min(UST[i], +n)) : ""; let k = e.value.length, s = sag; while (s && k) if (/\d/.test(e.value[--k])) s--; e.setSelectionRange(k, k); }
+    guncelle();
+  });
+  $(i).addEventListener("focus", e => setTimeout(() => e.target.select()));
+}
+$("paylas").addEventListener("click", async () => {
+  const url = location.href.split(/[?#]/)[0], b = $("paylas");
+  try { if (navigator.share) await navigator.share({ title: document.title, url }); else { await navigator.clipboard.writeText(url); b.textContent = "Link kopyalandı"; } }
+  catch (e) { if (e.name !== "AbortError") b.textContent = url; }
+});
+guncelle();
+}
+</script>
+</body>
+</html>
