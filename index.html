@@ -29,6 +29,7 @@ label small{font-weight:400;color:var(--soluk);font-size:14px}
 input{flex:1;width:100%;border:0;background:none;font:800 22px Figtree,system-ui,sans-serif;color:inherit;padding:11px 0 11px 14px;outline:0;font-variant-numeric:tabular-nums}
 .sonuc p{font-size:19px}
 .buyuk{font-weight:800}
+#toplam small{display:block;font-size:15px;margin-top:4px}
 .hedef{border-top:2px solid var(--koyu);padding:12px 0;display:flex;justify-content:space-between;gap:16px;font-variant-numeric:tabular-nums}
 fieldset{border:0;padding:0;margin:0}
 legend{font-weight:700;padding:0;margin-bottom:6px}
@@ -56,11 +57,11 @@ footer a{color:var(--sari);font-weight:700;display:inline-block;padding:10px 18p
   <form id="form" onsubmit="return false">
     <h2 style="margin:0">Kendi rakamlarını yaz</h2>
     <label for="aylik">Ayda ne kadar ayırabiliyorsun?<span class="kutu"><input id="aylik" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
-    <label for="artis">Bunu her yıl yüzde kaç artırırsın?<small>Her ocakta artar. Maaş zammın kadar düşünebilirsin.</small><span class="kutu"><input id="artis" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
+    <label for="artis">Bunu her yıl yüzde kaç artırırsın?<small>Her ocakta artar. Maaşına gelecek zammı kimse bilmiyor, %30 bir varsayım.</small><span class="kutu"><input id="artis" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
     <fieldset><legend>Ev kaç katlı?</legend><div class="sec"><label for="kat1"><input type="radio" name="kat" id="kat1" value="1"><span>Tek katlı</span></label><label for="kat2"><input type="radio" name="kat" id="kat2" value="2"><span>İki katlı</span></label></div></fieldset>
     <fieldset><legend>Kaç mutfak olacak?</legend><div class="sec"><label for="mut1"><input type="radio" name="mutfak" id="mut1" value="1"><span>1 mutfak</span></label><label for="mut2"><input type="radio" name="mutfak" id="mut2" value="2"><span>2 mutfak</span></label></div></fieldset>
     <label for="maliyet">Ev bugün kaça yapılır?<small><b>Arsa dahil değil.</b> Seçimine göre kaba bir tahmin yazdık. Ustadan teklif aldıysan onu yaz.</small><span class="kutu"><input id="maliyet" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
-    <label for="zam">İnşaat maliyeti yılda yüzde kaç artar?<small>TÜİK'e göre konut inşaatı son bir yılda yaklaşık %30 pahalandı (Ekim 2026).</small><span class="kutu"><input id="zam" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
+    <label for="zam">İnşaat maliyeti yılda yüzde kaç artar?<small>Son bir yılda yaklaşık %30 arttı. Bundan sonrası belli değil, istediğini yaz.</small><span class="kutu"><input id="zam" inputmode="decimal" autocomplete="off"><b>%</b></span></label>
     <label for="elde">Elinde hazır para var mı?<small>Yoksa 0 kalsın.</small><span class="kutu"><input id="elde" inputmode="numeric" autocomplete="off"><b>TL</b></span></label>
   </form>
   <div>
@@ -68,6 +69,13 @@ footer a{color:var(--sari);font-weight:700;display:inline-block;padding:10px 18p
     <p>Bugünden ayda şu kadar ayırman lazım:</p>
     <div id="hedefler"></div>
     <button id="paylas" type="button">Linki paylaş</button>
+    <h2 style="margin-top:36px">Ben yaparken ne kadar zam geldi?</h2>
+    <p>Ben eve 2023'te başladım. O günden beri konut inşaatının maliyeti şöyle arttı:</p>
+    <div class="hedef"><span>Ekim 2023 – Ekim 2024</span><b>%39</b></div>
+    <div class="hedef"><span>Ekim 2024 – Ekim 2025</span><b>%22</b></div>
+    <div class="hedef"><span>Ekim 2025 – Ekim 2026</span><b>%30</b></div>
+    <p>Aralık 2023'ten Ekim 2026'ya işçilik yaklaşık 2,6 katına, malzeme 1,9 katına çıktı. Bundan sonra ne olur, kimse bilmiyor. O yüzden yüzdeleri değiştirip iyi ve kötü ihtimale de bak.</p>
+    <p><small>Kaynak: TÜİK İnşaat Maliyet Endeksi, ikamet amaçlı binalar.</small></p>
     <h2 style="margin-top:36px">Hesap nasıl yapılıyor?</h2>
     <p>Para biriktikçe eve harcanıyor sayılır. Her ay ayırdığın para, evin o ayki maliyetine bölünür. Maliyet artışı birikim artışından yüksekse aynı para her yıl evin daha küçük bir parçasını yapar.</p>
     <p>Evin kaba tahmini tek katlıda 5,4, iki katlıda 7,7 milyon lira; ikinci mutfak 450 bin lira ekler. Evin büyüklüğü, şehir ve malzeme bunu çok değiştirir.</p>
@@ -80,7 +88,7 @@ footer a{color:var(--sari);font-weight:700;display:inline-block;padding:10px 18p
 <script src="hesap.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), VARSAYILAN = { aylik: 100000, artis: 20, maliyet: 7700000, zam: 30, elde: 0 };
+const $ = i => document.getElementById(i), VARSAYILAN = { aylik: 100000, artis: 30, maliyet: 5400000, zam: 30, elde: 0 };
 const UST = { aylik: 1e9, artis: 200, maliyet: 1e11, zam: 200, elde: 1e11 }, ONDALIK = ["artis", "zam"];
 const EV = { 1: 5400000, 2: 7700000 }, IKINCI_MUTFAK = 450000;
 const sec = ad => +document.querySelector(`[name=${ad}]:checked`).value;
@@ -88,7 +96,7 @@ const tl = n => Math.round(n).toLocaleString("tr-TR");
 const yuvarla = n => { const b = n >= 1e6 ? 1e4 : n >= 1e5 ? 1e3 : 100; return tl(Math.round(n / b) * b); };
 const kisa = n => n >= 1e6 ? (n / 1e6).toLocaleString("tr-TR", { maximumFractionDigits: 1 }) + " milyon" : yuvarla(n);
 const sure = a => [Math.floor(a / 12) && Math.floor(a / 12) + " yıl", a % 12 && a % 12 + " ay"].filter(Boolean).join(" ");
-let kayit = {}; try { kayit = JSON.parse(localStorage.getItem("ev") || "{}") || {}; } catch {}
+let kayit = {}; try { kayit = JSON.parse(localStorage.getItem("ev2") || "{}") || {}; } catch {}
 const sayi = i => { const s = $(i).value.replace(/[^\d,.]/g, ""); const n = parseFloat(ONDALIK.includes(i) ? s.replace(",", ".") : s.replace(/\D/g, "")); return Math.min(UST[i], isFinite(n) ? n : 0); };
 const yaz = (i, n) => { $(i).value = ONDALIK.includes(i) ? String(n).replace(".", ",") : tl(n); };
 
@@ -112,7 +120,7 @@ function ciz(r) {
 }
 function guncelle() {
   const v = {}; for (const i in VARSAYILAN) v[i] = sayi(i);
-  try { localStorage.setItem("ev", JSON.stringify({ ...v, kat: sec("kat"), mutfak: sec("mutfak") })); } catch {}
+  try { localStorage.setItem("ev2", JSON.stringify({ ...v, kat: sec("kat"), mutfak: sec("mutfak") })); } catch {}
   if (!v.maliyet || !(v.aylik || v.elde)) { $("baslik").textContent = "Ev ne zaman biter?"; $("ozet").textContent = "Ayda ayırdığın parayı ve evin maliyetini yaz."; $("toplam").textContent = ""; $("hedefler").textContent = ""; ciz({ yillar: [] }); return; }
   const r = hesapla(v);
   if (!r.bitti) {
@@ -123,14 +131,14 @@ function guncelle() {
   else {
     $("baslik").textContent = `Evin ${r.ayAdi} ${r.yil}'${yilEki(r.yil)} bitiyor`;
     $("ozet").innerHTML = `Bugünden <span class="buyuk">${sure(r.ay)}</span> sonra.`;
-    $("toplam").innerHTML = `Bugün ${kisa(v.maliyet)} liralık ev için o güne kadar toplam <span class="buyuk">${kisa(r.odenen)} lira</span> harcamış olursun.`;
+    $("toplam").innerHTML = `Ev bugünün parasıyla <span class="buyuk">${kisa(v.maliyet)} lira</span>.` + (v.zam ? `<small>Fiyatlar her yıl %${String(v.zam).replace(".", ",")} artarsa o güne kadar cebinden ${kisa(r.odenen)} lira çıkar.</small>` : "");
   }
   ciz(r);
   $("hedefler").innerHTML = r.bitti && !r.ay ? "" : [3, 5, 10].map(y => `<div class="hedef"><span>${y} yılda bitsin</span><b>${yuvarla(gereken(v, y * 12))} TL</b></div>`).join("");
 }
 // 2031'de, 2033'te, 2036'da, 2040'ta…
 function yilEki(y) { const b = y % 10, o = Math.floor(y / 10) % 10; return b ? ["", "de", "de", "te", "te", "te", "da", "de", "de", "da"][b] : ["de", "da", "de", "da", "ta", "de", "ta", "te", "de", "da"][o]; }
-$(kayit.kat === 1 ? "kat1" : "kat2").checked = true; $(kayit.mutfak === 2 ? "mut2" : "mut1").checked = true;
+$(kayit.kat === 2 ? "kat2" : "kat1").checked = true; $(kayit.mutfak === 2 ? "mut2" : "mut1").checked = true;
 document.querySelectorAll(".sec input").forEach(e => e.addEventListener("change", () => { yaz("maliyet", EV[sec("kat")] + (sec("mutfak") - 1) * IKINCI_MUTFAK); guncelle(); }));
 for (const i in VARSAYILAN) {
   const k = kayit[i]; yaz(i, typeof k === "number" && isFinite(k) && k >= 0 ? k : VARSAYILAN[i]);
